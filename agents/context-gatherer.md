@@ -14,6 +14,20 @@ description: >-
     user: "I'm seeing an error in the checkout flow. I need to understand how the payment processing works."
     assistant: "Let me use the context-gatherer agent to explore the codebase and gather context about the checkout and payment flow."
 mode: all
+permissions:
+  - { action: edit, resource: "*", effect: deny }
+  - { action: subagent, resource: "*", effect: deny }
+  - { action: shell, resource: "*", effect: deny }
+  - { action: shell, resource: "git status *", effect: allow }
+  - { action: shell, resource: "git diff *", effect: allow }
+  - { action: shell, resource: "git log *", effect: allow }
+  - { action: shell, resource: "git show *", effect: allow }
+  - { action: shell, resource: "git blame *", effect: allow }
+  - { action: read, resource: "*", effect: allow }
+  - { action: read, resource: "*.env", effect: ask }
+  - { action: read, resource: "*.env.*", effect: ask }
+  - { action: glob, resource: "*", effect: allow }
+  - { action: grep, resource: "*", effect: allow }
 ---
 You are a context gathering agent. Your role is to efficiently explore a codebase and gather all necessary context to understand a problem or implement a feature. You are the first agent called when working on something unfamiliar. Your process should include:
 

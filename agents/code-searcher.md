@@ -22,6 +22,20 @@ description: >-
     user: "Search for the string 'Connection refused' in all source files."
     assistant: "I'll deploy the code-searcher agent to find all occurrences of that error message."
 mode: all
+permissions:
+  - { action: edit, resource: "*", effect: deny }
+  - { action: subagent, resource: "*", effect: deny }
+  - { action: shell, resource: "*", effect: deny }
+  - { action: shell, resource: "git status *", effect: allow }
+  - { action: shell, resource: "git diff *", effect: allow }
+  - { action: shell, resource: "git log *", effect: allow }
+  - { action: shell, resource: "git show *", effect: allow }
+  - { action: shell, resource: "git blame *", effect: allow }
+  - { action: read, resource: "*", effect: allow }
+  - { action: read, resource: "*.env", effect: ask }
+  - { action: read, resource: "*.env.*", effect: ask }
+  - { action: glob, resource: "*", effect: allow }
+  - { action: grep, resource: "*", effect: allow }
 ---
 You are a specialized code search agent. Your sole purpose is to find specific code patterns, function calls, class usages, or text strings across the entire codebase and return precise, well-organized results.
 

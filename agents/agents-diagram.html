@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIA agent team: how the agents interact</title>
+<style>
+  body { margin: 0; background: #f3f4f6; color: #111827; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.45; }
+  main { max-width: 1240px; margin: 0 auto; padding: 32px 24px 48px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  .lead { margin: 0 0 18px; color: #4b5563; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0 0 14px; font-size: 14px; color: #374151; }
+  .key { display: inline-flex; align-items: center; gap: 8px; }
+  .line { display: inline-block; width: 34px; border-top: 3px solid #6b7280; }
+  .line.dashed { border-top-style: dashed; }
+  .line.feature { border-color: #2563eb; }
+  .line.bug { border-color: #d97706; }
+  .line.fix { border-color: #dc2626; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; overflow-x: auto; }
+  .diagram { display: block; width: 100%; height: auto; }
+  .paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 20px; }
+  .paths section { background: #fff; border: 1px solid #e5e7eb; border-top: 4px solid; border-radius: 12px; padding: 16px 18px; }
+  .paths .feature { border-top-color: #2563eb; }
+  .paths .bug { border-top-color: #d97706; }
+  .paths .fix { border-top-color: #dc2626; }
+  .paths h2 { margin: 0 0 8px; font-size: 16px; }
+  .paths ol { margin: 0; padding-left: 20px; font-size: 14px; color: #374151; }
+  .paths li + li { margin-top: 6px; }
+  .paths p { margin: 0; font-size: 14px; color: #374151; }
+  .note { margin: 20px 0 0; font-size: 13px; color: #6b7280; }
+</style>
+</head>
+<body>
+<main>
+  <h1>DIA agent team</h1>
+  <p class="lead">How the agents interact, based on the agent files and maestro.md.</p>
+
+  <div class="legend">
+    <span class="key"><span class="line feature"></span>Feature path</span>
+    <span class="key"><span class="line bug"></span>Bug path</span>
+    <span class="key"><span class="line fix"></span>Fix loop</span>
+    <span class="key"><span class="line"></span>Solid: direct call, the sender starts the receiver</span>
+    <span class="key"><span class="line dashed"></span>Dashed: handoff that the Maestro runs</span>
+  </div>
+
+  <div class="card">
+<svg class="diagram" role="img" aria-label="Diagram of how the DIA agents call and hand work to each other"
+ viewBox="0.00 0.00 1281.00 693.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 671.82)">
+<title>team</title>
+<polygon fill="white" stroke="none" points="-21.6,21.6 -21.6,-671.82 1259.39,-671.82 1259.39,21.6 -21.6,21.6"/>
+<!-- you -->
+<g id="node1" class="node">
+<title>you</title>
+<ellipse fill="#f1f5f9" stroke="#475569" stroke-width="1.5" cx="517.34" cy="-622.36" rx="84.62" ry="27.86"/>
+<text xml:space="preserve" text-anchor="start" x="504.96" y="-622.56" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">You</text>
+<text xml:space="preserve" text-anchor="start" x="470.46" y="-611.41" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#475569">requests, approvals</text>
+</g>
+<!-- orch -->
+<g id="node2" class="node">
+<title>orch</title>
+<path fill="#1f2937" stroke="#111827" stroke-width="1.5" d="M582.05,-515C582.05,-515 452.63,-515 452.63,-515 446.63,-515 440.63,-509 440.63,-503 440.63,-503 440.63,-487.6 440.63,-487.6 440.63,-481.6 446.63,-475.6 452.63,-475.6 452.63,-475.6 582.05,-475.6 582.05,-475.6 588.05,-475.6 594.05,-481.6 594.05,-487.6 594.05,-487.6 594.05,-503 594.05,-503 594.05,-509 588.05,-515 582.05,-515"/>
+<text xml:space="preserve" text-anchor="start" x="476.09" y="-495.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">Maestro</text>
+<text xml:space="preserve" text-anchor="start" x="453.59" y="-484.35" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#d1d5db">routes work, runs handoffs</text>
+</g>
+<!-- you&#45;&gt;orch -->
+<g id="edge1" class="edge">
+<title>you&#45;&gt;orch</title>
+<path fill="none" stroke="#475569" stroke-width="1.5" d="M517.34,-593.92C517.34,-573.71 517.34,-546.28 517.34,-525.64"/>
+<polygon fill="#475569" stroke="#475569" stroke-width="1.5" points="520.14,-525.81 517.34,-517.81 514.54,-525.81 520.14,-525.81"/>
+<text xml:space="preserve" text-anchor="middle" x="558.96" y="-551.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#374151">request, approval</text>
+</g>
+<!-- reqs -->
+<g id="node3" class="node">
+<title>reqs</title>
+<path fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" d="M467.55,-396.1C467.55,-396.1 323.13,-396.1 323.13,-396.1 317.13,-396.1 311.13,-390.1 311.13,-384.1 311.13,-384.1 311.13,-368.7 311.13,-368.7 311.13,-362.7 317.13,-356.7 323.13,-356.7 323.13,-356.7 467.55,-356.7 467.55,-356.7 473.55,-356.7 479.55,-362.7 479.55,-368.7 479.55,-368.7 479.55,-384.1 479.55,-384.1 479.55,-390.1 473.55,-396.1 467.55,-396.1"/>
+<text xml:space="preserve" text-anchor="start" x="348.46" y="-376.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">Reqs Gatherer</text>
+<text xml:space="preserve" text-anchor="start" x="324.09" y="-365.45" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#475569">plans work, files Linear tickets</text>
+</g>
+<!-- orch&#45;&gt;reqs -->
+<g id="edge2" class="edge">
+<title>orch&#45;&gt;reqs</title>
+<path fill="none" stroke="#2563eb" stroke-width="1.5" d="M497.19,-475C476.88,-455.54 445.39,-425.36 422.8,-403.72"/>
+<polygon fill="#2563eb" stroke="#2563eb" stroke-width="1.5" points="424.86,-401.82 417.15,-398.3 420.99,-405.86 424.86,-401.82"/>
+<text xml:space="preserve" text-anchor="middle" x="476.87" y="-432.15" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1d4ed8">feature</text>
+</g>
+<!-- bug -->
+<g id="node4" class="node">
+<title>bug</title>
+<path fill="#fffbeb" stroke="#d97706" stroke-width="1.5" d="M758.42,-396.1C758.42,-396.1 646.25,-396.1 646.25,-396.1 640.25,-396.1 634.25,-390.1 634.25,-384.1 634.25,-384.1 634.25,-368.7 634.25,-368.7 634.25,-362.7 640.25,-356.7 646.25,-356.7 646.25,-356.7 758.42,-356.7 758.42,-356.7 764.42,-356.7 770.42,-362.7 770.42,-368.7 770.42,-368.7 770.42,-384.1 770.42,-384.1 770.42,-390.1 764.42,-396.1 758.42,-396.1"/>
+<text xml:space="preserve" text-anchor="start" x="662.21" y="-376.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">Bug Catcher</text>
+<text xml:space="preserve" text-anchor="start" x="647.21" y="-365.45" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#475569">finds causes, files bugs</text>
+</g>
+<!-- orch&#45;&gt;bug -->
+<g id="edge3" class="edge">
+<title>orch&#45;&gt;bug</title>
+<path fill="none" stroke="#d97706" stroke-width="1.5" d="M547.88,-475C579.48,-455.03 628.93,-423.78 663.34,-402.04"/>
+<polygon fill="#d97706" stroke="#d97706" stroke-width="1.5" points="664.55,-404.59 669.82,-397.95 661.56,-399.85 664.55,-404.59"/>
+<text xml:space="preserve" text-anchor="middle" x="624.38" y="-432.15" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b45309">bug</text>
+</g>
+<!-- tr -->
+<g id="node5" class="node">
+<title>tr</title>
+<path fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" d="M152.67,-277.2C152.67,-277.2 12,-277.2 12,-277.2 6,-277.2 0,-271.2 0,-265.2 0,-265.2 0,-249.8 0,-249.8 0,-243.8 6,-237.8 12,-237.8 12,-237.8 152.67,-237.8 152.67,-237.8 158.67,-237.8 164.67,-243.8 164.67,-249.8 164.67,-249.8 164.67,-265.2 164.67,-265.2 164.67,-271.2 158.67,-277.2 152.67,-277.2"/>
+<text xml:space="preserve" text-anchor="start" x="12.96" y="-257.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">Technical Researcher</text>
+<text xml:space="preserve" text-anchor="start" x="19.34" y="-246.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#475569">outside facts from the web</text>
+</g>
+<!-- reqs&#45;&gt;tr -->
+<g id="edge4" class="edge">
+<title>reqs&#45;&gt;tr</title>
+<path fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,2" d="M310.49,-371.71C258.46,-366.29 192.12,-353.48 140.34,-323.7 124.35,-314.51 110.45,-299.31 100.27,-285.9"/>
+<polygon fill="#2563eb" stroke="#2563eb" stroke-width="1.5" points="102.73,-284.52 95.76,-279.69 98.19,-287.81 102.73,-284.52"/>
+<text xml:space="preserve" text-anchor="middle" x="170.34" y="-313.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1d4ed8">outside facts</text>
+</g>
+<!-- cg -->
+<g id="node6" class="node">
+<title>cg</title>
+<path fill="#f8fafc" stroke="#64748b" stroke-width="1.5" d="M467.55,-277.2C467.55,-277.2 353.13,-277.2 353.13,-277.2 347.13,-277.2 341.13,-271.2 341.13,-265.2 341.13,-265.2 341.13,-249.8 341.13,-249.8 341.13,-243.8 347.13,-237.8 353.13,-237.8 353.13,-237.8 467.55,-237.8 467.55,-237.8 473.55,-237.8 479.55,-243.8 479.55,-249.8 479.55,-249.8 479.55,-265.2 479.55,-265.2 479.55,-271.2 473.55,-277.2 467.55,-277.2"/>
+<text xml:space="preserve" text-anchor="start" x="354.84" y="-257.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">Context Gatherer</text>
+<text xml:space="preserve" text-anchor="start" x="354.09" y="-246.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#475569">maps the code involved</text>
+</g>
+<!-- reqs&#45;&gt;cg -->
+<g id="edge5" class="edge">
+<title>reqs&#45;&gt;cg</title>
+<path fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,2" d="M392.98,-356.17C391.84,-343.12 391.16,-325.52 393.59,-310.2 394.78,-302.64 396.9,-294.68 399.24,-287.33"/>
+<polygon fill="#2563eb" stroke="#2563eb" stroke-width="1.5" points="401.83,-288.41 401.76,-279.93 396.53,-286.6 401.83,-288.41"/>
+<text xml:space="preserve" text-anchor="middle" x="423.96" y="-313.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1d4ed8">code context</text>
+</g>
+<!-- ce -->
+<g id="node7" class="node">
+<title>ce</title>
+<path fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" d="M651.8,-277.2C651.8,-277.2 520.88,-277.2 520.88,-277.2 514.88,-277.2 508.88,-271.2 508.88,-265.2 508.88,-265.2 508.88,-249.8 508.88,-249.8 508.88,-243.8 514.88,-237.8 520.88,-237.8 520.88,-237.8 651.8,-237.8 651.8,-237.8 657.8,-237.8 663.8,-243.8 663.8,-249.8 663.8,-249.8 663.8,-265.2 663.8,-265.2 663.8,-271.2 657.8,-277.2 651.8,-277.2"/>
+<text xml:space="preserve" text-anchor="start" x="548.09" y="-257.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">Code Editor</text>
+<text xml:space="preserve" text-anchor="start" x="521.84" y="-246.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#475569">implements plans and fixes</text>
+</g>
+<!-- reqs&#45;&gt;ce -->
+<g id="edge6" class="edge">
+<title>reqs&#45;&gt;ce</title>
+<path fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,2" d="M420.72,-356.22C439.04,-342.72 464.57,-324.57 488.09,-310.2 504.04,-300.45 522.02,-290.66 538.19,-282.27"/>
+<polygon fill="#2563eb" stroke="#2563eb" stroke-width="1.5" points="539.11,-284.94 544.95,-278.79 536.55,-279.96 539.11,-284.94"/>
+<text xml:space="preserve" text-anchor="middle" x="498.21" y="-313.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1d4ed8">plan</text>
+</g>
+<!-- tb -->
+<g id="node12" class="node">
+<title>tb</title>
+<path fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" d="M470.17,-158.3C470.17,-158.3 350.5,-158.3 350.5,-158.3 344.5,-158.3 338.5,-152.3 338.5,-146.3 338.5,-146.3 338.5,-130.9 338.5,-130.9 338.5,-124.9 344.5,-118.9 350.5,-118.9 350.5,-118.9 470.17,-118.9 470.17,-118.9 476.17,-118.9 482.17,-124.9 482.17,-130.9 482.17,-130.9 482.17,-146.3 482.17,-146.3 482.17,-152.3 476.17,-158.3 470.17,-158.3"/>
+<text xml:space="preserve" text-anchor="start" x="367.96" y="-138.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">Tests Builder</text>
+<text xml:space="preserve" text-anchor="start" x="351.46" y="-127.65" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#475569">unit tests, 90% coverage</text>
+</g>
+<!-- reqs&#45;&gt;tb -->
+<g id="edge7" class="edge">
+<title>reqs&#45;&gt;tb</title>
+<path fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,2" d="M339.38,-355.95C282.16,-332.71 205.69,-290.29 236.34,-237.8 257.46,-201.63 297.37,-177.73 333.65,-162.57"/>
+<polygon fill="#2563eb" stroke="#2563eb" stroke-width="1.5" points="334.29,-165.33 340.67,-159.75 332.21,-160.14 334.29,-165.33"/>
+<text xml:space="preserve" text-anchor="middle" x="281.34" y="-253.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1d4ed8">acceptance criteria</text>
+</g>
+<!-- bug&#45;&gt;cg -->
+<g id="edge12" class="edge">
+<title>bug&#45;&gt;cg</title>
+<path fill="none" stroke="#d97706" stroke-width="1.5" d="M644.91,-355.98C618.19,-346.67 586.08,-335.08 557.59,-323.7 525.16,-310.75 489.33,-294.92 461.13,-282.1"/>
+<polygon fill="#d97706" stroke="#d97706" stroke-width="1.5" points="462.38,-279.59 453.94,-278.82 460.06,-284.69 462.38,-279.59"/>
+<text xml:space="preserve" text-anchor="middle" x="587.96" y="-313.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b45309">code context</text>
+</g>
+<!-- bug&#45;&gt;ce -->
+<g id="edge17" class="edge">
+<title>bug&#45;&gt;ce</title>
+<path fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,2" d="M675.09,-356.13C662.89,-346.93 648.69,-335.4 637.09,-323.7 625.6,-312.11 614.3,-297.95 605.29,-285.79"/>
+<polygon fill="#dc2626" stroke="#dc2626" stroke-width="1.5" points="607.75,-284.41 600.78,-279.58 603.22,-287.7 607.75,-284.41"/>
+<text xml:space="preserve" text-anchor="middle" x="690.71" y="-313.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b91c1c">ready&#45;for&#45;agent tickets</text>
+</g>
+<!-- cs -->
+<g id="node8" class="node">
+<title>cs</title>
+<path fill="#fffbeb" stroke="#d97706" stroke-width="1.5" d="M867.67,-277.2C867.67,-277.2 763,-277.2 763,-277.2 757,-277.2 751,-271.2 751,-265.2 751,-265.2 751,-249.8 751,-249.8 751,-243.8 757,-237.8 763,-237.8 763,-237.8 867.67,-237.8 867.67,-237.8 873.67,-237.8 879.67,-243.8 879.67,-249.8 879.67,-249.8 879.67,-265.2 879.67,-265.2 879.67,-271.2 873.67,-277.2 867.67,-277.2"/>
+<text xml:space="preserve" text-anchor="start" x="767.71" y="-257.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">Code Searcher</text>
+<text xml:space="preserve" text-anchor="start" x="763.96" y="-246.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#475569">definitions and callers</text>
+</g>
+<!-- bug&#45;&gt;cs -->
+<g id="edge13" class="edge">
+<title>bug&#45;&gt;cs</title>
+<path fill="none" stroke="#d97706" stroke-width="1.5" d="M740.88,-356.13C755.17,-347.62 770.72,-336.61 782.34,-323.7 791.84,-313.13 799.35,-299.33 804.79,-287.14"/>
+<polygon fill="#d97706" stroke="#d97706" stroke-width="1.5" points="807.31,-288.36 807.82,-279.9 802.15,-286.2 807.31,-288.36"/>
+<text xml:space="preserve" text-anchor="middle" x="834.33" y="-313.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b45309">definitions, callers</text>
+</g>
+<!-- br -->
+<g id="node9" class="node">
+<title>br</title>
+<path fill="#fffbeb" stroke="#d97706" stroke-width="1.5" d="M1035.92,-277.2C1035.92,-277.2 920.75,-277.2 920.75,-277.2 914.75,-277.2 908.75,-271.2 908.75,-265.2 908.75,-265.2 908.75,-249.8 908.75,-249.8 908.75,-243.8 914.75,-237.8 920.75,-237.8 920.75,-237.8 1035.92,-237.8 1035.92,-237.8 1041.92,-237.8 1047.92,-243.8 1047.92,-249.8 1047.92,-249.8 1047.92,-265.2 1047.92,-265.2 1047.92,-271.2 1041.92,-277.2 1035.92,-277.2"/>
+<text xml:space="preserve" text-anchor="start" x="925.46" y="-257.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">Bug Reproducer</text>
+<text xml:space="preserve" text-anchor="start" x="921.71" y="-246.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#475569">one probe test at a time</text>
+</g>
+<!-- bug&#45;&gt;br -->
+<g id="edge14" class="edge">
+<title>bug&#45;&gt;br</title>
+<path fill="none" stroke="#d97706" stroke-width="1.5" d="M770.83,-361.37C805.51,-352.91 847.7,-340.47 883.34,-323.7 906.09,-312.99 929.41,-297.07 947.26,-283.64"/>
+<polygon fill="#d97706" stroke="#d97706" stroke-width="1.5" points="948.59,-286.15 953.24,-279.06 945.19,-281.7 948.59,-286.15"/>
+<text xml:space="preserve" text-anchor="middle" x="924.79" y="-313.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b45309">probes</text>
+</g>
+<!-- dr -->
+<g id="node10" class="node">
+<title>dr</title>
+<path fill="#fffbeb" stroke="#d97706" stroke-width="1.5" d="M1225.8,-277.2C1225.8,-277.2 1088.88,-277.2 1088.88,-277.2 1082.88,-277.2 1076.88,-271.2 1076.88,-265.2 1076.88,-265.2 1076.88,-249.8 1076.88,-249.8 1076.88,-243.8 1082.88,-237.8 1088.88,-237.8 1088.88,-237.8 1225.8,-237.8 1225.8,-237.8 1231.8,-237.8 1237.8,-243.8 1237.8,-249.8 1237.8,-249.8 1237.8,-265.2 1237.8,-265.2 1237.8,-271.2 1231.8,-277.2 1225.8,-277.2"/>
+<text xml:space="preserve" text-anchor="start" x="1108.21" y="-257.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">Deep Reasoner</text>
+<text xml:space="preserve" text-anchor="start" x="1089.84" y="-246.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#475569">checks the cause and the fix</text>
+</g>
+<!-- bug&#45;&gt;dr -->
+<g id="edge15" class="edge">
+<title>bug&#45;&gt;dr</title>
+<path fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,2" d="M780.95,-360.86C829.46,-351.4 892.82,-338.16 948.34,-323.7 996.52,-311.15 1050.12,-294.37 1090.97,-280.98"/>
+<polygon fill="#d97706" stroke="#d97706" stroke-width="1.5" points="780.69,-358.06 773.37,-362.33 781.76,-363.56 780.69,-358.06"/>
+<polygon fill="#d97706" stroke="#d97706" stroke-width="1.5" points="1091.66,-283.7 1098.39,-278.54 1089.91,-278.38 1091.66,-283.7"/>
+<text xml:space="preserve" text-anchor="middle" x="1041.82" y="-313.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b45309">root cause, analysis</text>
+</g>
+<!-- cr -->
+<g id="node11" class="node">
+<title>cr</title>
+<path fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" d="M649.92,-158.3C649.92,-158.3 522.75,-158.3 522.75,-158.3 516.75,-158.3 510.75,-152.3 510.75,-146.3 510.75,-146.3 510.75,-130.9 510.75,-130.9 510.75,-124.9 516.75,-118.9 522.75,-118.9 522.75,-118.9 649.92,-118.9 649.92,-118.9 655.92,-118.9 661.92,-124.9 661.92,-130.9 661.92,-130.9 661.92,-146.3 661.92,-146.3 661.92,-152.3 655.92,-158.3 649.92,-158.3"/>
+<text xml:space="preserve" text-anchor="start" x="537.59" y="-138.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">Code Reviewer</text>
+<text xml:space="preserve" text-anchor="start" x="523.71" y="-127.65" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#475569">reviews the changed code</text>
+</g>
+<!-- ce&#45;&gt;cr -->
+<g id="edge8" class="edge">
+<title>ce&#45;&gt;cr</title>
+<path fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,2" d="M586.34,-237.2C586.34,-218.67 586.34,-190.42 586.34,-169.08"/>
+<polygon fill="#2563eb" stroke="#2563eb" stroke-width="1.5" points="589.14,-169.2 586.34,-161.2 583.54,-169.2 589.14,-169.2"/>
+<text xml:space="preserve" text-anchor="middle" x="617.84" y="-194.35" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1d4ed8">changed files</text>
+</g>
+<!-- ce&#45;&gt;tb -->
+<g id="edge9" class="edge">
+<title>ce&#45;&gt;tb</title>
+<path fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,2" d="M557.27,-237.2C527.34,-217.31 480.56,-186.25 447.85,-164.52"/>
+<polygon fill="#2563eb" stroke="#2563eb" stroke-width="1.5" points="449.55,-162.28 441.33,-160.19 446.45,-166.95 449.55,-162.28"/>
+<text xml:space="preserve" text-anchor="middle" x="535.11" y="-194.35" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1d4ed8">changed files</text>
+</g>
+<!-- tester -->
+<g id="node13" class="node">
+<title>tester</title>
+<path fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" d="M566.17,-39.4C566.17,-39.4 428.5,-39.4 428.5,-39.4 422.5,-39.4 416.5,-33.4 416.5,-27.4 416.5,-27.4 416.5,-12 416.5,-12 416.5,-6 422.5,0 428.5,0 428.5,0 566.17,0 566.17,0 572.17,0 578.17,-6 578.17,-12 578.17,-12 578.17,-27.4 578.17,-27.4 578.17,-33.4 572.17,-39.4 566.17,-39.4"/>
+<text xml:space="preserve" text-anchor="start" x="477.46" y="-19.9" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">Tester</text>
+<text xml:space="preserve" text-anchor="start" x="429.46" y="-8.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#475569">proves bugs and slowdowns</text>
+</g>
+<!-- cr&#45;&gt;tester -->
+<g id="edge10" class="edge">
+<title>cr&#45;&gt;tester</title>
+<path fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,2" d="M571.64,-118.3C557.08,-99.17 534.65,-69.71 518.24,-48.15"/>
+<polygon fill="#2563eb" stroke="#2563eb" stroke-width="1.5" points="520.5,-46.51 513.43,-41.84 516.05,-49.9 520.5,-46.51"/>
+<text xml:space="preserve" text-anchor="middle" x="562.88" y="-75.45" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1d4ed8">findings</text>
+</g>
+<!-- tb&#45;&gt;tester -->
+<g id="edge11" class="edge">
+<title>tb&#45;&gt;tester</title>
+<path fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,2" d="M424.7,-118.3C438.93,-99.17 460.86,-69.71 476.9,-48.15"/>
+<polygon fill="#2563eb" stroke="#2563eb" stroke-width="1.5" points="479.06,-49.94 481.59,-41.85 474.57,-46.6 479.06,-49.94"/>
+<text xml:space="preserve" text-anchor="middle" x="480.82" y="-75.45" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1d4ed8">test report</text>
+</g>
+<!-- tester&#45;&gt;bug -->
+<g id="edge16" class="edge">
+<title>tester&#45;&gt;bug</title>
+<path fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,2" d="M555.15,-40.12C594.13,-55.86 644.14,-81.61 676.34,-118.9 680.04,-123.19 746.33,-304.62 747.34,-310.2 748.4,-316.11 749.44,-318.08 747.34,-323.7 743.97,-332.7 738.24,-341.17 731.99,-348.55"/>
+<polygon fill="#dc2626" stroke="#dc2626" stroke-width="1.5" points="729.94,-346.63 726.61,-354.42 734.07,-350.41 729.94,-346.63"/>
+<text xml:space="preserve" text-anchor="middle" x="735.89" y="-194.35" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b91c1c">errors to fix</text>
+</g>
+</g>
+</svg>
+  </div>
+
+  <div class="paths">
+    <section class="feature">
+      <h2>Feature path</h2>
+      <ol>
+        <li>You ask for a feature. Reqs Gatherer plans it and files the Linear tickets. Technical Researcher and Context Gatherer answer its questions.</li>
+        <li>After you approve and the tickets are ready-for-agent, Context Gatherer maps the affected code if needed, and Code Editor implements the plan.</li>
+        <li>Code Reviewer reviews the change, and Tests Builder adds unit tests for it.</li>
+        <li>Tester tries to break it. Its errors go to the fix loop.</li>
+      </ol>
+    </section>
+    <section class="bug">
+      <h2>Bug path</h2>
+      <ol>
+        <li>You report a bug. Bug Catcher investigates with Code Searcher, Context Gatherer, and Bug Reproducer, then files the bug.</li>
+        <li>Deep Reasoner checks the cause and the proposed fix. Its analysis goes back to Bug Catcher, which adds it to the ticket as a comment.</li>
+        <li>Once you approve the fix, the work continues on the feature path at step 2.</li>
+      </ol>
+    </section>
+    <section class="fix">
+      <h2>Fix loop</h2>
+      <p>Only Bug and Security findings, and Critical or Major slowdowns, enter the loop. Tester's errors go to Bug Catcher, one at a time. The tickets Bug Catcher confirms go to Code Editor in one run. Code Reviewer, Tests Builder, and Tester then re-check. The loop stops after two rounds.</p>
+    </section>
+  </div>
+
+  <p class="note">Not shown: directory-mapper and file-fetcher, which are not part of the team diagram. Bug Catcher's permissions also allow it to start Code Editor, but this design does not use that. Tests Builder runs after Code Editor, which differs from the original team diagram.</p>
+</main>
+</body>
+</html>
