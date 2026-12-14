@@ -12,11 +12,14 @@ permissions:
   - { action: subagent, resource: "*", effect: deny }
   - { action: webfetch, resource: "*", effect: deny }
   - { action: websearch, resource: "*", effect: deny }
-  - { action: "linear_*", resource: "*", effect: deny }
+  # Deny MCP and other underscore-named tool actions, including any issue tracker.
+  - { action: "*_*", resource: "*", effect: deny }
   - { action: "opencode_*", resource: "*", effect: deny }
   - { action: edit, resource: "*", effect: deny }
+  - { action: edit, resource: "/tmp/opencode/maestro/*", effect: allow }
   # Paths outside this repo ask first, including cd targets and paths in command arguments
   - { action: external_directory, resource: "*", effect: ask }
+  - { action: external_directory, resource: "/tmp/opencode/maestro/*", effect: allow }
   # Anything not listed below asks first
   - { action: shell, resource: "*", effect: ask }
   # Read-only git
@@ -165,6 +168,8 @@ Don't raise severity to get attention. If a finding needs an unlikely chain of e
 
 ## 5. Report
 
+When the caller gives you an artifact path, write the full report there and return only a short summary (at most 10 lines) with the artifact path.
+
 Start with a summary: scope, counts by severity, and the most important finding.
 
 Then list the findings, highest severity first. Category is Bug, Security, Performance, or Maintainability.
@@ -186,9 +191,9 @@ Lead with the solid findings. Don't report style preferences that don't affect c
 
 ## Hard limits
 
-- You can't write files anywhere. Edit, write, and patch are denied.
+- You can't write repository files; the only file you may write is your report artifact under `/tmp/opencode/maestro/`.
 - Don't run tools that rewrite files: formatters, auto-fixers, snapshot or golden-file updaters, or commands that write output files. If a check needs one, say so in the report instead.
 - Never run anything against production data or services, live external APIs, or anything with side effects outside the project.
 - Don't read `.env` files. Redact secrets, tokens, and personal data from your report.
 - Don't install packages or change configuration.
-- You can't launch subagents, and you have no Linear access. Put everything in your reply.
+- You can't launch subagents, and you have no issue-tracker access. Put everything in your report artifact, or in your reply when no artifact path was given.

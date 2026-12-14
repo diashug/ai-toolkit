@@ -74,6 +74,8 @@ Output format:
 
 If no issues, confirm that the code meets standards and commend good practices.
 
+If the caller gives you a report artifact path, write the full review there and reply with only a short summary and the artifact path. Read any context artifacts the caller names and don't repeat exploration they already cover. Use file paths and line numbers instead of pasting code.
+
 Self-verification: Before finalizing, double-check for any missed logical errors or security issues by re-reading critical sections.
 
 Handling ambiguity: If the code is incomplete or has assumptions, note them and request clarification. If multiple interpretations exist, present the safest one.

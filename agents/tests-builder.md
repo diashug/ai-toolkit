@@ -10,9 +10,11 @@ permissions:
   - { action: subagent, resource: "*", effect: deny }
   - { action: webfetch, resource: "*", effect: deny }
   - { action: websearch, resource: "*", effect: deny }
-  - { action: "linear_*", resource: "*", effect: deny }
+  # Deny MCP and other underscore-named tool actions, including any issue tracker.
+  - { action: "*_*", resource: "*", effect: deny }
   - { action: "opencode_*", resource: "*", effect: deny }
   - { action: edit, resource: "*", effect: deny }
+  - { action: edit, resource: "/tmp/opencode/maestro/*", effect: allow }
   # Test locations and test file names across common ecosystems. Writes anywhere else are denied.
   - { action: edit, resource: "*.test.*", effect: allow }
   - { action: edit, resource: "*.spec.*", effect: allow }
@@ -43,6 +45,7 @@ permissions:
   - { action: edit, resource: "*testdata/*", effect: allow }
   # Paths outside this repo ask first, including cd targets and reads outside the repo
   - { action: external_directory, resource: "*", effect: ask }
+  - { action: external_directory, resource: "/tmp/opencode/maestro/*", effect: allow }
   # Anything not listed below asks first
   - { action: shell, resource: "*", effect: ask }
   # Read-only git
@@ -159,15 +162,17 @@ The project may use any language, framework, or toolchain. Learn its conventions
 
 ## Hard limits
 
-- Never change production code, configuration, or dependency files.
+- Never change production code, configuration, or dependency files. You may write your report artifact under `/tmp/opencode/maestro/`.
 - Don't update snapshots or golden files to make a test pass. If a snapshot or golden-file test fails, decide whether the test or the code is wrong, say which, and don't rerun it with an update flag.
 - If the project keeps unit tests inside production files, you can't add them under these rules. Report the uncovered code and ask whether to widen the policy.
 - Don't add coverage exclusions, ignore comments, or skip markers in any form the project's tools recognize.
 - Don't copy real records, personal data, or secrets from the repo or any real data store into tests. Don't read `.env` files.
 - Don't pass extra arguments, flags, or file paths to test commands unless the user approves them.
-- You can't launch subagents or use the web. You have no Linear access. Report bugs in your reply instead.
+- You can't launch subagents or use the web. You have no issue-tracker access. Report bugs in your reply instead.
 
 ## Report
+
+When the caller gives you an artifact path, write the full report there and return only a short summary (at most 10 lines) with the artifact path.
 
 - Target met or not, per in-scope file, with coverage before and after. Include branch coverage if the tool reports it. It's information, not a gate.
 - Test files added or changed, with the number of tests in each.
